@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>FORGE — Workout Tracker</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="data/css/styles.css">
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════
+     LOGIN
+════════════════════════════════════════════ -->
+  <div class="screen active" id="sc-login">
+    <div class="login-box">
+      <div class="logo-big">FOR<span>GE</span></div>
+      <div class="logo-sub">Workout Tracker</div>
+      <div class="field">
+        <label>Tu nombre de usuario</label>
+        <input class="fi" type="text" id="li" placeholder="Ej: nico" autocomplete="off">
+      </div>
+      <button class="btn-p" id="login-btn">ENTRAR →</button>
+      <div id="recent-u" style="margin-top:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     HOME
+════════════════════════════════════════════ -->
+  <div class="screen" id="sc-home">
+    <div class="topbar">
+      <div class="topbar-title">FOR<span>GE</span></div>
+      <button class="tbtn red" id="logout-btn">SALIR</button>
+      <button class="tbtn green" id="btn-create">＋ RUTINA</button>
+    </div>
+    <div class="scroll">
+      <div class="greet-name">HOLA, <span id="h-user">—</span></div>
+      <div class="greet-sub" id="h-sub">¿Listo para entrenar?</div>
+      <div class="sec-lbl">Mis rutinas</div>
+      <div id="rl"></div>
+    </div>
+    <div class="tabbar">
+      <button class="ti active" data-tab="home"><svg viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>Inicio</button>
+      <button class="ti" data-tab="charts"><svg viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>Gráficas</button>
+      <button class="ti" data-tab="history"><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>Historial</button>
+      <button class="ti" data-tab="profile"><svg viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>Perfil</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     CREATE ROUTINE
+════════════════════════════════════════════ -->
+  <div class="screen" id="sc-create">
+    <div class="topbar">
+      <button class="tbtn" id="btn-back-create">← ATRÁS</button>
+      <div class="topbar-title" style="text-align:center;">NUEVA RUTINA</div>
+      <button class="tbtn green" id="btn-save-routine">✓ GUARDAR</button>
+    </div>
+    <div class="scroll">
+      <div class="field"><label>Nombre</label><input class="fi" type="text" id="rn" placeholder="Ej: UPPER A"></div>
+      <div class="field" style="max-width:80px;"><label>Emoji</label><input class="fi" type="text" id="re"
+          placeholder="🏋️" maxlength="2"></div>
+      <div class="sec-lbl">Ejercicios</div>
+      <div id="ecl"></div>
+      <button class="btn-g" style="width:100%;margin-top:.3rem;" id="btn-add-ex-create">＋ Agregar ejercicio</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     WORKOUT
+════════════════════════════════════════════ -->
+  <div class="screen" id="sc-workout">
+    <div class="wk-hdr">
+      <div class="wk-top">
+        <div class="wk-name" id="wk-name">ENTRENAMIENTO</div>
+        <div class="wk-tmr" id="wk-tmr">00:00</div>
+      </div>
+      <div class="wk-stats">
+        <div class="wst">SERIES<strong id="wk-s">0</strong></div>
+        <div class="wst">VOLUMEN<strong id="wk-v">0 kg</strong></div>
+      </div>
+    </div>
+    <div class="scroll">
+      <div id="wk-ex"></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem;">
+        <button class="btn-g" style="flex:1;min-width:80px;border-color:var(--acc2);color:var(--acc2);"
+          id="btn-cancel-wk">Cancelar</button>
+        <button class="btn-g" style="flex:1;min-width:80px;" id="btn-add-ex-wk">＋ Ejercicio</button>
+        <button class="btn-p" style="flex:2;min-width:110px;" id="btn-finish-wk">Finalizar ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     CHARTS
+════════════════════════════════════════════ -->
+  <div class="screen" id="sc-charts">
+    <div class="topbar">
+      <div class="topbar-title">GRÁFICAS</div>
+    </div>
+    <div class="scroll" id="charts-wrap"></div>
+    <div class="tabbar">
+      <button class="ti" data-tab="home"><svg viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>Inicio</button>
+      <button class="ti active" data-tab="charts"><svg viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>Gráficas</button>
+      <button class="ti" data-tab="history"><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>Historial</button>
+      <button class="ti" data-tab="profile"><svg viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>Perfil</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     HISTORY
+════════════════════════════════════════════ -->
+  <div class="screen" id="sc-history">
+    <div class="topbar">
+      <div class="topbar-title">HISTORIAL</div>
+    </div>
+    <div class="scroll" id="hw"></div>
+    <div class="tabbar">
+      <button class="ti" data-tab="home"><svg viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>Inicio</button>
+      <button class="ti" data-tab="charts"><svg viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>Gráficas</button>
+      <button class="ti active" data-tab="history"><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>Historial</button>
+      <button class="ti" data-tab="profile"><svg viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>Perfil</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     PROFILE
+════════════════════════════════════════════ -->
+  <div class="screen" id="sc-profile">
+    <div class="topbar">
+      <div class="topbar-title">PERFIL</div>
+      <button class="tbtn red" id="logout-btn2">SALIR</button>
+    </div>
+    <div class="scroll">
+      <div class="pa" id="p-av">NJ</div>
+      <div class="pn" id="p-nm">—</div>
+      <div class="ps" id="p-sn">—</div>
+      <div class="st-row" id="p-st"></div>
+      <div class="info-b">
+        <strong>Cómo agregar ejercicios</strong><br>
+        Abre <code>data/exercises.js</code> y agrega una línea al array:<br><br>
+        <code>{ name:'Nombre', type:'Máquina', muscle:'Cuádriceps' },</code><br><br>
+        Tipos: Peso libre · Máquina · Polea · Peso corporal
+      </div>
+    </div>
+    <div class="tabbar">
+      <button class="ti" data-tab="home"><svg viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>Inicio</button>
+      <button class="ti" data-tab="charts"><svg viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>Gráficas</button>
+      <button class="ti" data-tab="history"><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>Historial</button>
+      <button class="ti active" data-tab="profile"><svg viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>Perfil</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     MINI TIMER (floating, draggable)
+════════════════════════════════════════════ -->
+  <div class="rm" id="rm">
+    <div class="rm-lbl">Descanso · toca para expandir</div>
+    <div class="rm-t" id="rm-t">3:00</div>
+    <div class="rm-bar">
+      <div class="rm-fill" id="rm-f" style="width:100%"></div>
+    </div>
+    <button class="rm-skip" id="btn-skip-mini">Saltar</button>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     FULL TIMER
+════════════════════════════════════════════ -->
+  <div class="rf" id="rf">
+    <div class="rf-lbl">DESCANSO</div>
+    <div class="rf-t" id="rf-t">3:00</div>
+    <div class="rf-bar">
+      <div class="rf-fill" id="rf-f" style="width:100%"></div>
+    </div>
+    <div class="rf-ex" id="rf-ex">—</div>
+    <div class="rf-adj">
+      <button id="btn-adj-m30">−30s</button>
+      <button id="btn-adj-m10">−10s</button>
+      <button id="btn-adj-p10">+10s</button>
+      <button id="btn-adj-p30">+30s</button>
+    </div>
+    <div class="rf-btns">
+      <button class="rf-btn teal" id="btn-minimize">⬇ Minimizar</button>
+      <button class="rf-btn" id="btn-skip-full">Saltar →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     FINISH MODAL
+════════════════════════════════════════════ -->
+  <div class="mo" id="fin-mo">
+    <div class="modal">
+      <div class="m-title">🎯 ¡LISTO!</div>
+      <div class="m-sub">Buen trabajo hoy.</div>
+      <div class="m-stats" id="fin-st"></div>
+      <button class="btn-p" id="btn-save-wk">GUARDAR →</button>
+      <button class="btn-g" style="width:100%;margin-top:.6rem;" id="btn-keep-wk">Seguir entrenando</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     ADD EXERCISE MODAL
+════════════════════════════════════════════ -->
+  <div class="mo" id="addex-mo">
+    <div class="modal">
+      <div class="m-title" id="addex-title">AGREGAR EJERCICIO</div>
+      <div class="m-sub">Busca en el repertorio o escribe uno nuevo.</div>
+      <div class="sw">
+        <input type="text" id="ex-q" placeholder="Buscar ejercicio…" autocomplete="off">
+        <div class="ac" id="ac"></div>
+      </div>
+      <div class="fr" id="tf"></div>
+      <div class="fr" id="mf"></div>
+      <div class="sel-box" id="sel-box">
+        <div
+          style="font-size:.68rem;font-family:'DM Mono',monospace;color:var(--acc);letter-spacing:1px;margin-bottom:.2rem;">
+          SELECCIONADO</div>
+        <div id="sel-nm" style="font-weight:600;font-size:.95rem;"></div>
+        <div id="sel-tg" style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--muted);margin-top:.15rem;">
+        </div>
+      </div>
+      <div class="field"><label>Series</label><input class="fi" type="number" id="ex-sets" value="3" min="1" max="20">
+      </div>
+      <div class="field"><label>Tiempo de descanso</label>
+        <div class="rg" id="ro"></div>
+      </div>
+      <div class="field">
+        <label>Unidad de peso</label>
+        <div class="ut">
+          <button id="u-kg" class="on">kg</button>
+          <button id="u-lb">lb</button>
+        </div>
+      </div>
+      <button class="btn-p" id="btn-confirm-ex">AGREGAR →</button>
+      <button class="btn-g" style="width:100%;margin-top:.6rem;" id="btn-cancel-ex">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+     SCRIPTS — order matters
+════════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data/exercises.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/workout.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
